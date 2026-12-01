@@ -239,25 +239,31 @@
     </div>
   </section>
 
-  <!-- SECTION CARTE INTERACTIVE (SYNCHRONISÉE AVEC data/itinerary.json) -->
+  <!-- SECTION CARTE INTERACTIVE -->
   <section id="carte" class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
     <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
       <div>
-        <span id="mapKicker" class="text-xs font-bold uppercase tracking-widest text-gold-600">Dublin • Doolin • Péninsule de Dingle</span>
+        <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Comté de Kerry • 179 km</span>
         <h2 class="font-display text-2xl sm:text-3xl font-bold text-forest-950 mt-1">Carte Interactive du Dingle Way</h2>
       </div>
-      <p class="text-xs sm:text-sm text-slate-600">Clique sur un marqueur ou utilise les raccourcis pour explorer chaque bloc du voyage.</p>
+      <p class="text-xs sm:text-sm text-slate-600">Clique sur un marqueur ou utilise les raccourcis pour explorer chaque étape.</p>
     </div>
 
-    <!-- Boutons rapides (générés dynamiquement) -->
-    <div id="mapControls" class="flex flex-wrap gap-2 mb-4"></div>
+    <!-- Boutons rapides -->
+    <div id="mapControls" class="flex flex-wrap gap-2 mb-4">
+      <button onclick="focusMapAll()" data-map-btn="all" class="map-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-forest-900 text-gold-400 border border-forest-900 transition-all">Boucle complète</button>
+      <button onclick="focusMapStage(0)" data-map-btn="0" class="map-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-forest-900 border border-parchment-200 hover:border-gold-500 transition-all">Étape 1</button>
+      <button onclick="focusMapStage(1)" data-map-btn="1" class="map-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-forest-900 border border-parchment-200 hover:border-gold-500 transition-all">Étape 2</button>
+      <button onclick="focusMapStage(2)" data-map-btn="2" class="map-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-forest-900 border border-parchment-200 hover:border-gold-500 transition-all">Étape 3</button>
+      <button onclick="focusMapStage(3)" data-map-btn="3" class="map-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-forest-900 border border-parchment-200 hover:border-gold-500 transition-all">Étape 4</button>
+      <button onclick="focusMapStage(4)" data-map-btn="4" class="map-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-forest-900 border border-parchment-200 hover:border-gold-500 transition-all">Étape 5</button>
+      <button onclick="focusMapStage(5)" data-map-btn="5" class="map-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-forest-900 border border-parchment-200 hover:border-gold-500 transition-all">Étape 6</button>
+      <button onclick="focusMapStage(6)" data-map-btn="6" class="map-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-forest-900 border border-parchment-200 hover:border-gold-500 transition-all">Étape 7</button>
+      <button onclick="focusMapStage(7)" data-map-btn="7" class="map-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-forest-900 border border-parchment-200 hover:border-gold-500 transition-all">Étape 8</button>
+      <button onclick="focusMapStage(8)" data-map-btn="8" class="map-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-forest-900 border border-parchment-200 hover:border-gold-500 transition-all">Étape 9</button>
+    </div>
 
     <div id="dingleMap" class="w-full h-[380px] sm:h-[460px] rounded-2xl border-2 border-gold-500/60 shadow-sm overflow-hidden relative z-10"></div>
-
-    <div class="flex flex-wrap items-center gap-4 mt-3 text-xs text-slate-600">
-      <span class="inline-flex items-center gap-2"><span class="inline-block w-6 h-1 rounded bg-gold-500"></span>Sentier du Dingle Way</span>
-      <span class="inline-flex items-center gap-2"><span class="inline-block w-6 border-t-2 border-dashed border-forest-700"></span>Déplacements (voiture, traversier, train)</span>
-    </div>
   </section>
 
   <!-- SECTION INFOS PRATIQUES — IRLANDE EN MAI -->
@@ -457,7 +463,7 @@
       />
       <p class="font-display text-gold-400 tracking-wider uppercase">The Dingle Way • Ireland 2027</p>
       <p>Tableau de bord du groupe — Aucune donnée personnelle publique affichée.</p>
-      <span class="inline-block px-2.5 py-0.5 rounded-full bg-forest-900 border border-gold-500/30 text-gold-400/80 text-[10px] font-semibold tracking-wider">v1.5</span>
+      <span class="inline-block px-2.5 py-0.5 rounded-full bg-forest-900 border border-gold-500/30 text-gold-400/80 text-[10px] font-semibold tracking-wider">v1.6</span>
     </div>
   </footer>
 
@@ -860,125 +866,93 @@
       }
     }
 
-    // 7. CARTE INTERACTIVE LEAFLET (SYNCHRONISÉE AVEC LES coords DE data/itinerary.json)
+    // 7. CARTE INTERACTIVE LEAFLET DU DINGLE WAY
+    const mapWaypoints = [
+      { num: 1, stage: "Étape 1", village: "Tralee → Camp", coords: [52.2713, -9.6999], dist: "18 km", elev: "+260 m" },
+      { num: 2, stage: "Étape 2", village: "Camp → Annascaul", coords: [52.2225, -9.9036], dist: "17 km", elev: "+320 m" },
+      { num: 3, stage: "Étape 3", village: "Annascaul → Dingle", coords: [52.1489, -9.9578], dist: "22 km", elev: "+410 m" },
+      { num: 4, stage: "Étape 4", village: "Dingle → Dunquin (Slea Head)", coords: [52.1409, -10.2640], dist: "24 km", elev: "+450 m" },
+      { num: 5, stage: "Étape 5", village: "Dunquin / Slea Head → Feohanagh", coords: [52.1269, -10.4533], dist: "22 km", elev: "+310 m" },
+      { num: 6, stage: "Étape 6", village: "Feohanagh / Ballydavid → Cloghane", coords: [52.1897, -10.3547], dist: "21 km", elev: "+630 m" },
+      { num: 7, stage: "Étape 7", village: "Cloghane → Castlegregory", coords: [52.2414, -10.1744], dist: "29 km (ou 16 km)", elev: "+120 m" },
+      { num: 8, stage: "Étape 8", village: "Castlegregory → Camp", coords: [52.2564, -10.0203], dist: "15 km", elev: "+190 m" },
+      { num: 9, stage: "Étape 9", village: "Camp → Tralee (Boucle complétée)", coords: [52.2380, -9.8350], dist: "16 km", elev: "+210 m" }
+    ];
+
+    const loopCoordinates = [
+      [52.2713, -9.6999],
+      [52.2225, -9.9036],
+      [52.1489, -9.9578],
+      [52.1409, -10.2640],
+      [52.1269, -10.4533],
+      [52.1897, -10.3547],
+      [52.2414, -10.1744],
+      [52.2564, -10.0203],
+      [52.2225, -9.9036],
+      [52.2713, -9.6999]
+    ];
+
     let dingleMap = null;
-    let mapMarkers = {};
-    let mapBlocs = [];
-    let loopLayer = null;
-    let overviewBounds = null;
+    let mapMarkers = [];
+    let loopPolyline = null;
 
-    const MAP_BTN_ACTIVE = 'map-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-forest-900 text-gold-400 border border-forest-900 transition-all';
-    const MAP_BTN_IDLE = 'map-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-forest-900 border border-parchment-200 hover:border-gold-500 transition-all';
-
-    function samePoint(a, b) {
-      return Array.isArray(a) && Array.isArray(b) && a[0] === b[0] && a[1] === b[1];
-    }
-
-    function initMap() {
-      const mapEl = document.getElementById('dingleMap');
-      if (typeof L === 'undefined' || !mapEl || !itineraryData) return;
-      if (dingleMap) dingleMap.remove();
-
+    if (typeof L !== 'undefined' && document.getElementById('dingleMap')) {
       dingleMap = L.map('dingleMap', { scrollWheelZoom: false });
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; OpenStreetMap'
       }).addTo(dingleMap);
 
-      // Les blocs « vol » (Montréal / aéroport) sont exclus de la carte d'Irlande
-      mapBlocs = (itineraryData.blocs || [])
-        .map((b, idx) => ({ ...b, idx }))
-        .filter(b => b.categorie !== 'vol' && Array.isArray(b.coords) && b.coords.length === 2);
+      loopPolyline = L.polyline(loopCoordinates, {
+        color: '#d4a338',
+        weight: 4,
+        opacity: 0.9
+      }).addTo(dingleMap);
 
-      loopLayer = L.featureGroup().addTo(dingleMap);
-      mapMarkers = {};
-      const allPoints = [];
-      let lastPoint = null;
-
-      mapBlocs.forEach(b => {
-        const hasTrace = b.categorie === 'rando' && Array.isArray(b.trace) && b.trace.length > 1;
-        const start = hasTrace ? b.trace[0] : b.coords;
-
-        // Déplacement (voiture / traversier / train) en pointillé
-        if (lastPoint && !samePoint(lastPoint, start)) {
-          L.polyline([lastPoint, start], { color: '#264d39', weight: 2.5, opacity: 0.75, dashArray: '6 8' }).addTo(dingleMap);
-        }
-
-        // Tronçon du Dingle Way en ligne dorée
-        if (hasTrace) {
-          L.polyline(b.trace, { color: '#d4a338', weight: 4, opacity: 0.95 }).addTo(loopLayer);
-          allPoints.push(...b.trace);
-          lastPoint = b.trace[b.trace.length - 1];
-        } else {
-          lastPoint = b.coords;
-        }
-        allPoints.push(b.coords);
-
-        const meta = CATEGORY_META[b.categorie] || { label: b.categorie, icon: '•' };
+      mapWaypoints.forEach((wp) => {
         const icon = L.divIcon({
-          className: b.categorie === 'rando' ? 'dingle-marker' : 'dingle-marker dingle-marker-alt',
-          html: `<span>${b.idx + 1}</span>`,
+          className: 'dingle-marker',
+          html: `<span>${wp.num}</span>`,
           iconSize: [28, 28],
           iconAnchor: [14, 14],
           popupAnchor: [0, -14]
         });
 
-        const marker = L.marker(b.coords, { icon }).addTo(dingleMap);
+        const marker = L.marker(wp.coords, { icon }).addTo(dingleMap);
         marker.bindPopup(`
-          <div style="font-family: 'Plus Jakarta Sans', sans-serif; min-width: 190px; max-width: 240px;">
-            <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: #b38322;">${escapeHtml(b.dates)} • ${meta.icon} ${escapeHtml(meta.label)}</div>
-            <div style="font-size: 13px; font-weight: 700; color: #12261c; margin: 2px 0 4px;">${escapeHtml(b.titre)}</div>
-            ${typeof b.distanceKm === 'number' ? `<div style="font-size: 12px; color: #475569;">Distance : <strong>${b.distanceKm} km</strong></div>` : ''}
-            ${(b.etapes || []).map(e => `<div style="font-size: 11px; color: #475569;">${escapeHtml(e.jour)} : ${escapeHtml(e.trajet)}${typeof e.km === 'number' ? ` (${e.km} km)` : ''}</div>`).join('')}
+          <div style="font-family: 'Plus Jakarta Sans', sans-serif; min-width: 170px;">
+            <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: #b38322;">${wp.stage}</div>
+            <div style="font-size: 13px; font-weight: 700; color: #12261c; margin: 2px 0;">${wp.village}</div>
+            <div style="font-size: 12px; color: #475569;">Distance : <strong>${wp.dist}</strong></div>
+            <div style="font-size: 12px; color: #475569;">Dénivelé : <strong>${wp.elev}</strong></div>
           </div>
         `);
-        mapMarkers[b.idx] = marker;
+        mapMarkers.push(marker);
       });
 
-      overviewBounds = allPoints.length ? L.latLngBounds(allPoints) : null;
-      if (overviewBounds) dingleMap.fitBounds(overviewBounds, { padding: [30, 30] });
-      renderMapControls();
-    }
-
-    function renderMapControls() {
-      const controls = document.getElementById('mapControls');
-      if (!controls) return;
-      const hasLoop = loopLayer && loopLayer.getLayers().length > 0;
-      controls.innerHTML = `
-        <button onclick="focusMapAll()" data-map-btn="all" class="${MAP_BTN_ACTIVE}">Vue d'ensemble</button>
-        ${hasLoop ? `<button onclick="focusMapLoop()" data-map-btn="loop" class="${MAP_BTN_IDLE}">Boucle Dingle Way</button>` : ''}
-        ${mapBlocs.map(b => `<button onclick="focusMapBlock(${b.idx})" data-map-btn="${b.idx}" class="${MAP_BTN_IDLE}">${b.idx + 1}. ${escapeHtml(b.dates)}</button>`).join('')}
-      `;
+      dingleMap.fitBounds(loopPolyline.getBounds(), { padding: [30, 30] });
     }
 
     function setActiveMapBtn(key) {
       document.querySelectorAll('.map-btn').forEach(btn => {
-        btn.className = btn.dataset.mapBtn === String(key) ? MAP_BTN_ACTIVE : MAP_BTN_IDLE;
+        const active = btn.dataset.mapBtn === String(key);
+        btn.className = active
+          ? 'map-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-forest-900 text-gold-400 border border-forest-900 transition-all'
+          : 'map-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-forest-900 border border-parchment-200 hover:border-gold-500 transition-all';
       });
     }
 
     function focusMapAll() {
-      if (!dingleMap || !overviewBounds) return;
+      if (!dingleMap || !loopPolyline) return;
       setActiveMapBtn('all');
       dingleMap.closePopup();
-      dingleMap.fitBounds(overviewBounds, { padding: [30, 30] });
+      dingleMap.fitBounds(loopPolyline.getBounds(), { padding: [30, 30] });
     }
 
-    function focusMapLoop() {
-      if (!dingleMap || !loopLayer) return;
-      setActiveMapBtn('loop');
-      dingleMap.closePopup();
-      dingleMap.fitBounds(loopLayer.getBounds(), { padding: [30, 30] });
-    }
-
-    function focusMapBlock(idx) {
-      const b = mapBlocs.find(x => x.idx === idx);
-      if (!dingleMap || !b || !mapMarkers[idx]) return;
+    function focusMapStage(idx) {
+      if (!dingleMap || !mapMarkers[idx]) return;
       setActiveMapBtn(idx);
-      if (b.categorie === 'rando' && Array.isArray(b.trace) && b.trace.length > 1) {
-        dingleMap.fitBounds(L.latLngBounds(b.trace), { padding: [40, 40] });
-      } else {
-        dingleMap.setView(b.coords, 11, { animate: true });
-      }
+      const wp = mapWaypoints[idx];
+      dingleMap.setView(wp.coords, 12, { animate: true });
       mapMarkers[idx].openPopup();
     }
 
@@ -1018,7 +992,6 @@
         itineraryData = itinRes.value;
         updateItineraryMeta();
         renderStages();
-        initMap();
       } else {
         console.error(itinRes.reason);
         document.getElementById('itineraryList').innerHTML = dataErrorHtml('data/itinerary.json');
