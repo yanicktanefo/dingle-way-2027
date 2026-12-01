@@ -8,6 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -46,6 +48,28 @@
     .patch-frame {
       box-shadow: 0 18px 40px -10px rgba(11, 25, 18, 0.55), 0 0 0 3px #d4a338;
     }
+    .dingle-marker {
+      background-color: #12261c;
+      color: #e5bc5c;
+      border: 2px solid #d4a338;
+      border-radius: 9999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(11, 25, 18, 0.45);
+    }
+    .leaflet-popup-content-wrapper {
+      background-color: #fcfaf5;
+      color: #12261c;
+      border: 1px solid #d4a338;
+      border-radius: 12px;
+    }
+    .leaflet-popup-tip {
+      background-color: #fcfaf5;
+    }
   </style>
 </head>
 <body class="font-sans antialiased selection:bg-gold-500 selection:text-forest-950">
@@ -72,9 +96,12 @@
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-parchment-200">
-        <a href="#vols" class="hover:text-gold-400 transition-colors">Vols Confirmés</a>
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-parchment-200">
+        <a href="#vols" class="hover:text-gold-400 transition-colors">Vols</a>
         <a href="#itineraire" class="hover:text-gold-400 transition-colors">Itinéraire</a>
+        <a href="#carte" class="hover:text-gold-400 transition-colors">Carte</a>
+        <a href="#infos" class="hover:text-gold-400 transition-colors">Infos</a>
+        <a href="#lexique" class="hover:text-gold-400 transition-colors">Lexique</a>
         <a href="#budget" class="hover:text-gold-400 transition-colors">Budget</a>
         <a href="#packflow" class="hover:text-gold-400 transition-colors flex items-center gap-1.5">
           PackFlow <span class="text-[10px] bg-gold-500/20 text-gold-400 border border-gold-500/40 px-1.5 py-0.5 rounded uppercase">À venir</span>
@@ -288,6 +315,147 @@
     </div>
   </section>
 
+  <!-- SECTION CARTE INTERACTIVE -->
+  <section id="carte" class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Comté de Kerry • 179 km</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-forest-950 mt-1">Carte Interactive du Dingle Way</h2>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-600">Clique sur un marqueur ou utilise les raccourcis pour explorer chaque étape.</p>
+    </div>
+
+    <!-- Boutons rapides -->
+    <div id="mapControls" class="flex flex-wrap gap-2 mb-4">
+      <button onclick="focusMapAll()" data-map-btn="all" class="map-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-forest-900 text-gold-400 border border-forest-900 transition-all">Boucle complète</button>
+      <button onclick="focusMapStage(0)" data-map-btn="0" class="map-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-forest-900 border border-parchment-200 hover:border-gold-500 transition-all">Étape 1</button>
+      <button onclick="focusMapStage(1)" data-map-btn="1" class="map-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-forest-900 border border-parchment-200 hover:border-gold-500 transition-all">Étape 2</button>
+      <button onclick="focusMapStage(2)" data-map-btn="2" class="map-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-forest-900 border border-parchment-200 hover:border-gold-500 transition-all">Étape 3</button>
+      <button onclick="focusMapStage(3)" data-map-btn="3" class="map-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-forest-900 border border-parchment-200 hover:border-gold-500 transition-all">Étape 4</button>
+      <button onclick="focusMapStage(4)" data-map-btn="4" class="map-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-forest-900 border border-parchment-200 hover:border-gold-500 transition-all">Étape 5</button>
+      <button onclick="focusMapStage(5)" data-map-btn="5" class="map-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-forest-900 border border-parchment-200 hover:border-gold-500 transition-all">Étape 6</button>
+      <button onclick="focusMapStage(6)" data-map-btn="6" class="map-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-forest-900 border border-parchment-200 hover:border-gold-500 transition-all">Étape 7</button>
+      <button onclick="focusMapStage(7)" data-map-btn="7" class="map-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-forest-900 border border-parchment-200 hover:border-gold-500 transition-all">Étape 8</button>
+      <button onclick="focusMapStage(8)" data-map-btn="8" class="map-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-forest-900 border border-parchment-200 hover:border-gold-500 transition-all">Étape 9</button>
+    </div>
+
+    <div id="dingleMap" class="w-full h-[380px] sm:h-[460px] rounded-2xl border-2 border-gold-500/60 shadow-sm overflow-hidden relative z-10"></div>
+  </section>
+
+  <!-- SECTION INFOS PRATIQUES — IRLANDE EN MAI -->
+  <section id="infos" class="bg-parchment-100/70 border-y border-parchment-200 py-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Préparation Logistique</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-forest-950 mt-1">Infos Pratiques — Irlande en Mai</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Météo -->
+        <div class="bg-white rounded-2xl border border-parchment-200 shadow-sm p-6 flex flex-col gap-3">
+          <div class="w-11 h-11 rounded-xl bg-forest-900 text-gold-400 flex items-center justify-center text-xl">🌦️</div>
+          <h3 class="font-display font-bold text-lg text-forest-950">Météo de mai</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            <strong>10 °C à 15 °C</strong> en moyenne sur la côte ouest, vent marin fréquent et averses passagères (<em>« four seasons in one day »</em>) — prévoir multicouches et coupe-vent imperméable.
+          </p>
+        </div>
+
+        <!-- Électricité & Réseau -->
+        <div class="bg-white rounded-2xl border border-parchment-200 shadow-sm p-6 flex flex-col gap-3">
+          <div class="w-11 h-11 rounded-xl bg-forest-900 text-gold-400 flex items-center justify-center text-xl">🔌</div>
+          <h3 class="font-display font-bold text-lg text-forest-950">Électricité & Réseau</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Prises britanniques/irlandaises <strong>Type G</strong> (3 broches rectangulaires, 230 V) — adaptateur requis ; forfait eSIM / itinérance Europe recommandé.
+          </p>
+        </div>
+
+        <!-- Monnaie & Paiements -->
+        <div class="bg-white rounded-2xl border border-parchment-200 shadow-sm p-6 flex flex-col gap-3">
+          <div class="w-11 h-11 rounded-xl bg-forest-900 text-gold-400 flex items-center justify-center text-xl">💶</div>
+          <h3 class="font-display font-bold text-lg text-forest-950">Monnaie & Paiements</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            <strong>Euro (€)</strong> en République d'Irlande ; paiement sans contact accepté presque partout, mais garder <strong>40–50 €</strong> en espèces pour les petits cafés de hameaux ou taxis locaux.
+          </p>
+        </div>
+
+        <!-- Documents & Urgences -->
+        <div class="bg-white rounded-2xl border border-parchment-200 shadow-sm p-6 flex flex-col gap-3">
+          <div class="w-11 h-11 rounded-xl bg-forest-900 text-gold-400 flex items-center justify-center text-xl">🛂</div>
+          <h3 class="font-display font-bold text-lg text-forest-950">Documents & Urgences</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Passeport canadien valide requis ; numéro d'urgence en Irlande : <strong>112</strong> ou <strong>999</strong>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION LEXIQUE SENTIERS, GAÉLIQUE & PUBS -->
+  <section id="lexique" class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+    <div class="mb-8">
+      <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Culture & Vocabulaire</span>
+      <h2 class="font-display text-2xl sm:text-3xl font-bold text-forest-950 mt-1">Lexique Sentiers, Gaélique & Pubs</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="bg-white rounded-xl border border-parchment-200 p-5 hover:border-gold-500/60 transition-colors">
+        <div class="flex items-baseline justify-between gap-2 mb-1.5">
+          <h3 class="font-display font-bold text-forest-950 text-base">Sláinte</h3>
+          <span class="text-xs font-semibold text-gold-600 bg-parchment-100 px-2 py-0.5 rounded">« Slawn-tcheu »</span>
+        </div>
+        <p class="text-sm text-slate-600">Santé! / À la vôtre!</p>
+      </div>
+
+      <div class="bg-white rounded-xl border border-parchment-200 p-5 hover:border-gold-500/60 transition-colors">
+        <div class="flex items-baseline justify-between gap-2 mb-1.5">
+          <h3 class="font-display font-bold text-forest-950 text-base">Craic</h3>
+          <span class="text-xs font-semibold text-gold-600 bg-parchment-100 px-2 py-0.5 rounded">« Crack »</span>
+        </div>
+        <p class="text-sm text-slate-600">Ambiance, plaisir, bonnes nouvelles (<em>What's the craic?</em>).</p>
+      </div>
+
+      <div class="bg-white rounded-xl border border-parchment-200 p-5 hover:border-gold-500/60 transition-colors">
+        <div class="flex items-baseline justify-between gap-2 mb-1.5">
+          <h3 class="font-display font-bold text-forest-950 text-base">Slí Chorca Dhuibhne</h3>
+          <span class="text-xs font-semibold text-gold-600 bg-parchment-100 px-2 py-0.5 rounded">« Shlee Khor-ka Gween-ye »</span>
+        </div>
+        <p class="text-sm text-slate-600">Nom gaélique officiel du Dingle Way.</p>
+      </div>
+
+      <div class="bg-white rounded-xl border border-parchment-200 p-5 hover:border-gold-500/60 transition-colors">
+        <div class="flex items-baseline justify-between gap-2 mb-1.5">
+          <h3 class="font-display font-bold text-forest-950 text-base">Bóithrín / Boreen</h3>
+          <span class="text-xs font-semibold text-gold-600 bg-parchment-100 px-2 py-0.5 rounded">« Bo-rine »</span>
+        </div>
+        <p class="text-sm text-slate-600">Petit chemin de campagne étroit bordé de murets de pierre.</p>
+      </div>
+
+      <div class="bg-white rounded-xl border border-parchment-200 p-5 hover:border-gold-500/60 transition-colors">
+        <div class="flex items-baseline justify-between gap-2 mb-1.5">
+          <h3 class="font-display font-bold text-forest-950 text-base">An Díseart / Dingle</h3>
+          <span class="text-xs font-semibold text-gold-600 bg-parchment-100 px-2 py-0.5 rounded">« An Daing-eun »</span>
+        </div>
+        <p class="text-sm text-slate-600">La forteresse (nom gaélique <em>An Daingean</em>).</p>
+      </div>
+
+      <div class="bg-white rounded-xl border border-parchment-200 p-5 hover:border-gold-500/60 transition-colors">
+        <div class="flex items-baseline justify-between gap-2 mb-1.5">
+          <h3 class="font-display font-bold text-forest-950 text-base">Pub Grub / Chowder</h3>
+          <span class="text-xs font-semibold text-forest-800 bg-parchment-100 px-2 py-0.5 rounded">Gastronomie</span>
+        </div>
+        <p class="text-sm text-slate-600">Cuisine de pub réconfortante et chaude de fruits de mer de la baie de Dingle.</p>
+      </div>
+
+      <div class="bg-white rounded-xl border border-parchment-200 p-5 hover:border-gold-500/60 transition-colors sm:col-span-2 lg:col-span-3">
+        <div class="flex items-baseline justify-between gap-2 mb-1.5">
+          <h3 class="font-display font-bold text-forest-950 text-base">Trad Session</h3>
+          <span class="text-xs font-semibold text-forest-800 bg-parchment-100 px-2 py-0.5 rounded">Musique</span>
+        </div>
+        <p class="text-sm text-slate-600">Session acoustique improvisée de musique traditionnelle irlandaise au pub.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- SECTION BUDGET & PACKFLOW À VENIR -->
   <section class="max-w-6xl mx-auto px-4 sm:px-6 py-14 grid lg:grid-cols-12 gap-8 items-start">
     
@@ -371,7 +539,7 @@
       />
       <p class="font-display text-gold-400 tracking-wider uppercase">The Dingle Way • Ireland 2027</p>
       <p>Tableau de bord du groupe — Aucune donnée personnelle publique affichée.</p>
-      <span class="inline-block px-2.5 py-0.5 rounded-full bg-forest-900 border border-gold-500/30 text-gold-400/80 text-[10px] font-semibold tracking-wider">v1.1</span>
+      <span class="inline-block px-2.5 py-0.5 rounded-full bg-forest-900 border border-gold-500/30 text-gold-400/80 text-[10px] font-semibold tracking-wider">v1.2</span>
     </div>
   </footer>
 
@@ -528,6 +696,96 @@
         document.body.removeChild(tmp);
         showCopied();
       }
+    }
+
+    // 7. CARTE INTERACTIVE LEAFLET DU DINGLE WAY
+    const mapWaypoints = [
+      { num: 1, stage: "Étape 1", village: "Tralee → Camp", coords: [52.2713, -9.6999], dist: "18 km", elev: "+260 m" },
+      { num: 2, stage: "Étape 2", village: "Camp → Annascaul", coords: [52.2225, -9.9036], dist: "17 km", elev: "+320 m" },
+      { num: 3, stage: "Étape 3", village: "Annascaul → Dingle", coords: [52.1489, -9.9578], dist: "22 km", elev: "+410 m" },
+      { num: 4, stage: "Étape 4", village: "Dingle → Dunquin (Slea Head)", coords: [52.1409, -10.2640], dist: "24 km", elev: "+450 m" },
+      { num: 5, stage: "Étape 5", village: "Dunquin / Slea Head → Feohanagh", coords: [52.1269, -10.4533], dist: "22 km", elev: "+310 m" },
+      { num: 6, stage: "Étape 6", village: "Feohanagh / Ballydavid → Cloghane", coords: [52.1897, -10.3547], dist: "21 km", elev: "+630 m" },
+      { num: 7, stage: "Étape 7", village: "Cloghane → Castlegregory", coords: [52.2414, -10.1744], dist: "29 km (ou 16 km)", elev: "+120 m" },
+      { num: 8, stage: "Étape 8", village: "Castlegregory → Camp", coords: [52.2564, -10.0203], dist: "15 km", elev: "+190 m" },
+      { num: 9, stage: "Étape 9", village: "Camp → Tralee (Boucle complétée)", coords: [52.2380, -9.8350], dist: "16 km", elev: "+210 m" }
+    ];
+
+    const loopCoordinates = [
+      [52.2713, -9.6999],
+      [52.2225, -9.9036],
+      [52.1489, -9.9578],
+      [52.1409, -10.2640],
+      [52.1269, -10.4533],
+      [52.1897, -10.3547],
+      [52.2414, -10.1744],
+      [52.2564, -10.0203],
+      [52.2225, -9.9036],
+      [52.2713, -9.6999]
+    ];
+
+    let dingleMap = null;
+    let mapMarkers = [];
+    let loopPolyline = null;
+
+    if (typeof L !== 'undefined' && document.getElementById('dingleMap')) {
+      dingleMap = L.map('dingleMap', { scrollWheelZoom: false });
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap'
+      }).addTo(dingleMap);
+
+      loopPolyline = L.polyline(loopCoordinates, {
+        color: '#d4a338',
+        weight: 4,
+        opacity: 0.9
+      }).addTo(dingleMap);
+
+      mapWaypoints.forEach((wp) => {
+        const icon = L.divIcon({
+          className: 'dingle-marker',
+          html: `<span>${wp.num}</span>`,
+          iconSize: [28, 28],
+          iconAnchor: [14, 14],
+          popupAnchor: [0, -14]
+        });
+
+        const marker = L.marker(wp.coords, { icon }).addTo(dingleMap);
+        marker.bindPopup(`
+          <div style="font-family: 'Plus Jakarta Sans', sans-serif; min-width: 170px;">
+            <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: #b38322;">${wp.stage}</div>
+            <div style="font-size: 13px; font-weight: 700; color: #12261c; margin: 2px 0;">${wp.village}</div>
+            <div style="font-size: 12px; color: #475569;">Distance : <strong>${wp.dist}</strong></div>
+            <div style="font-size: 12px; color: #475569;">Dénivelé : <strong>${wp.elev}</strong></div>
+          </div>
+        `);
+        mapMarkers.push(marker);
+      });
+
+      dingleMap.fitBounds(loopPolyline.getBounds(), { padding: [30, 30] });
+    }
+
+    function setActiveMapBtn(key) {
+      document.querySelectorAll('.map-btn').forEach(btn => {
+        const active = btn.dataset.mapBtn === String(key);
+        btn.className = active
+          ? 'map-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-forest-900 text-gold-400 border border-forest-900 transition-all'
+          : 'map-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-forest-900 border border-parchment-200 hover:border-gold-500 transition-all';
+      });
+    }
+
+    function focusMapAll() {
+      if (!dingleMap || !loopPolyline) return;
+      setActiveMapBtn('all');
+      dingleMap.closePopup();
+      dingleMap.fitBounds(loopPolyline.getBounds(), { padding: [30, 30] });
+    }
+
+    function focusMapStage(idx) {
+      if (!dingleMap || !mapMarkers[idx]) return;
+      setActiveMapBtn(idx);
+      const wp = mapWaypoints[idx];
+      dingleMap.setView(wp.coords, 12, { animate: true });
+      mapMarkers[idx].openPopup();
     }
   </script>
 </body>
