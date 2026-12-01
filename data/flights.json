@@ -1,0 +1,33 @@
+{
+  "compagnie": "Air Canada",
+  "statut": "Billets émis",
+  "appareil": "Airbus A321neo",
+  "type": "Sans escale",
+  "periode": "2 au 17 mai 2027",
+  "vols": [
+    {
+      "code": "AC 916",
+      "sens": "Vol Aller",
+      "date": "Dimanche 2 mai 2027",
+      "departISO": "2027-05-02T20:25:00-04:00",
+      "duree": "6h 20m",
+      "depart": { "code": "YUL", "ville": "Montréal-Trudeau", "heure": "20:25" },
+      "arrivee": { "code": "DUB", "ville": "Dublin (Terminal 1)", "heure": "07:45" },
+      "note": "Arrivée +1 jour"
+    },
+    {
+      "code": "AC 917",
+      "sens": "Vol Retour",
+      "date": "Lundi 17 mai 2027",
+      "departISO": "2027-05-17T09:20:00+01:00",
+      "duree": "7h 05m",
+      "depart": { "code": "DUB", "ville": "Dublin (Terminal 1)", "heure": "09:20" },
+      "arrivee": { "code": "YUL", "ville": "Montréal-Trudeau", "heure": "11:25" },
+      "note": "Même jour"
+    }
+  ],
+  "bagages": {
+    "cabine": "1 bagage de cabine standard (55 × 40 × 23 cm) + 1 article personnel.",
+    "enregistre": "Bagage enregistré (23 kg) en option selon les besoins du groupe."
+  }
+}
