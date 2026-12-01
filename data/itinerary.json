@@ -1,5 +1,5 @@
 {
-  "statut": "DRAFT évolutif",
+  "statut": "Premier DRAFT — 2 au 17 mai 2027",
   "periode": "2 au 17 mai 2027",
   "nuits": 14,
   "blocs": [
@@ -10,9 +10,9 @@
       "categorie": "vol",
       "distanceKm": null,
       "coords": [45.4706, -73.7408],
-      "resume": "Vol direct Air Canada AC 916 en soirée (YUL → Dublin).",
-      "ambiance": "Le grand départ ! Rendez-vous du groupe à Montréal-Trudeau, dernière vérification des sacs à dos et décollage en soirée vers l'Irlande.",
-      "logistique": "Arriver à YUL environ 3 h avant le décollage. Garder une couche chaude et une bouteille d'eau vide dans le bagage de cabine, et dormir le plus possible à bord pour arriver en forme à Dublin.",
+      "resume": "Départ de Montréal en soirée (Air Canada direct AC 916 YUL → Dublin).",
+      "ambiance": "Le grand départ ! Rendez-vous du groupe à Montréal-Trudeau, dernière vérification des sacs légers et décollage en soirée vers l'Irlande.",
+      "logistique": "Arriver à YUL environ 3 h avant le décollage. Garder une couche chaude et une bouteille d'eau vide dans le bagage de cabine, et dormir le plus possible à bord pour arriver en forme tôt le 3 au matin.",
       "pubs": []
     },
     {
@@ -22,8 +22,8 @@
       "categorie": "ville",
       "distanceKm": null,
       "coords": [53.3498, -6.2603],
-      "resume": "Arrivée tôt le 3 au matin, dépôt des sacs, récupération, Guinness Storehouse et soirées de musique traditionnelle live dans de vrais pubs loin des attrape-touristes.",
-      "ambiance": "Deux jours pour encaisser le décalage horaire en douceur : rues géorgiennes, Trinity College, vue à 360° depuis le Gravity Bar de la Guinness Storehouse, puis soirées « trad » authentiques à Smithfield et autour de St Stephen's Green plutôt qu'à Temple Bar.",
+      "resume": "Arrivée tôt le 3 au matin. On dépose nos sacs, on relaxe, puis Guinness Storehouse et grosses soirées de musique traditionnelle live dans les vrais pubs (loin des attrape-touristes).",
+      "ambiance": "Deux jours pour encaisser le décalage horaire en douceur : rues géorgiennes, Trinity College, vue à 360° depuis le Gravity Bar de la Guinness Storehouse, puis vraies soirées « trad » à Smithfield et autour de Baggot Street plutôt que les pièges à touristes.",
       "logistique": "Bus Dublin Express ou Aircoach depuis le Terminal 1 vers le centre (25–35 min). Laisser les sacs à la consigne de l'hébergement si les chambres ne sont pas prêtes et marcher dehors pour contrer le décalage. Réserver la Guinness Storehouse en ligne à l'avance.",
       "pubs": [
         { "nom": "The Cobblestone", "note": "Institution de la musique traditionnelle à Smithfield, sessions live tous les soirs.", "mapsUrl": "https://www.google.com/maps/search/?api=1&query=The+Cobblestone+Pub+Dublin" },
@@ -34,13 +34,13 @@
     {
       "id": "doolin-cote-ouest",
       "dates": "5–6 mai",
-      "titre": "Doolin & Côte Ouest (2 nuits)",
+      "titre": "Doolin, côte ouest (2 nuits)",
       "categorie": "route",
       "distanceKm": null,
       "coords": [53.0167, -9.4036],
-      "resume": "Prise en charge de la voiture de location vers l'ouest, visite privée de Leap Castle (vrai château médiéval avec oubliette/donjon) et lunch au bord de l'eau. Le 6 mai : zéro paquetage à refaire, marche le long des Falaises de Moher et soirée dans les pubs musicaux de Doolin.",
-      "ambiance": "Traversée de l'Irlande d'est en ouest avec arrêt à Leap Castle, réputé comme l'un des châteaux les plus hantés du pays. Le lendemain, marche spectaculaire sur le sentier côtier de Doolin vers les Falaises de Moher, 200 m au-dessus de l'Atlantique, puis musique live dans le village le plus musical du comté de Clare.",
-      "logistique": "Conduite à gauche : désigner un ou deux conducteurs principaux (permis canadien valide). Réserver la visite privée de Leap Castle à l'avance. Le 6 mai, la voiture reste garée : sentier Doolin → Falaises de Moher d'environ 8 km aller, très exposé au vent.",
+      "resume": "Prise en charge de la voiture de location vers l'ouest : visite privée d'un vrai château médiéval avec oubliette/donjon (Leap Castle) et lunch au bord de l'eau. Le lendemain, zéro paquetage à refaire : marche le long des Falaises de Moher et soirée dans les pubs musicaux de Doolin.",
+      "ambiance": "Traversée de l'Irlande d'est en ouest avec arrêt à Leap Castle, château médiéval authentique avec sa vraie oubliette et son donjon. Le 6 mai, aucune valise à refaire : marche spectaculaire sur le sentier côtier vers les Falaises de Moher, puis musique live dans le village le plus musical du comté de Clare.",
+      "logistique": "Conduite à gauche (permis canadien valide). Réserver la visite privée de Leap Castle à l'avance et bloquer les B&B à Doolin tôt (peu de chambres disponibles). Le 6 mai, la voiture reste garée : sentier Doolin → Falaises de Moher (~8 km aller), coupe-vent recommandé.",
       "pubs": [
         { "nom": "Gus O'Connor's", "note": "Pub emblématique de Doolin, sessions trad quasi tous les soirs.", "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Gus+O%27Connor%27s+Pub+Doolin" },
         { "nom": "McGann's", "note": "Pub chaleureux réputé pour sa cuisine et sa musique live.", "mapsUrl": "https://www.google.com/maps/search/?api=1&query=McGann%27s+Pub+Doolin" },
@@ -50,15 +50,15 @@
     {
       "id": "tralee-camp-annascaul",
       "dates": "7–8 mai",
-      "titre": "Traversier, Aéroport de Kerry & Début du Dingle Way (Tralee → Camp → Annascaul)",
+      "titre": "Le Dingle Way (7–15 mai) : Tralee → Camp → Annascaul",
       "categorie": "rando",
       "distanceKm": 35,
       "coords": [52.1489, -9.9578],
-      "resume": "Le 7 au matin, descente vers le sud en traversier, remise de la voiture à l'aéroport de Kerry (KIR) et début de la boucle complète (~175–180 km, ~20 km/jour en sac léger). Premières vues sur l'océan et pinte au légendaire South Pole Inn.",
-      "ambiance": "Traversée de l'estuaire du Shannon en traversier, puis premiers pas sur le Dingle Way : canal et moulin à vent de Blennerville, contreforts des monts Slieve Mish au-dessus de la baie de Tralee, puis col d'Emlagh et descente vers Annascaul avec vue sur Inch Beach.",
-      "logistique": "Départ matinal de Doolin le 7 pour enchaîner traversier, remise de la voiture à KIR et transfert vers Tralee avant de marcher. Faire le plein d'eau et de lunch à Tralee : peu de services sur les flancs des Slieve Mish et entre Camp et Annascaul.",
+      "resume": "Le 7 au matin, descente vers le sud en traversier, remise de la voiture à l'aéroport de Kerry (KIR) et début de la boucle complète à pied (~175–180 km au total, moyenne de 20 km/jour avec sacs légers). Premières vues sur l'océan et pinte au légendaire South Pole Inn.",
+      "ambiance": "Traversée de l'estuaire du Shannon en traversier, puis début des 9 jours sur le Dingle Way : canal et moulin à vent de Blennerville, contreforts des monts Slieve Mish au-dessus de la baie de Tralee, puis col d'Emlagh et descente vers Annascaul avec vue sur Inch Beach.",
+      "logistique": "Départ matinal de Doolin le 7 pour enchaîner le traversier (Killimer → Tarbert), la remise de la voiture à l'aéroport de Kerry (KIR) et le transfert vers Tralee. Bloquer les B&B de Camp et Annascaul tôt (très peu de places). Faire le plein d'eau et de lunch à Tralee.",
       "etapes": [
-        { "jour": "7 mai", "trajet": "Tralee → Camp", "km": 18 },
+        { "jour": "7 mai", "trajet": "Traversier, dépôt voiture (KIR) & Tralee → Camp", "km": 18 },
         { "jour": "8 mai", "trajet": "Camp → Annascaul", "km": 17 }
       ],
       "trace": [[52.2713, -9.6999], [52.2225, -9.9036], [52.1489, -9.9578]],
@@ -71,16 +71,16 @@
     {
       "id": "dingle-journee-off",
       "dates": "9–10 mai",
-      "titre": "Dingle (2 nuits + Journée OFF)",
+      "titre": "Dingle (2 nuits — Journée OFF le 10 mai)",
       "categorie": "rando",
       "distanceKm": 22,
       "coords": [52.1409, -10.2640],
-      "resume": "Arrivée dans la capitale de la musique traditionnelle. Le 10 mai est la journée OFF à mi-parcours : lessive le matin, tour de bateau optionnel autour des falaises/îles Blasket et grosses soirées dans les pubs.",
-      "ambiance": "Marche vers Dingle par les ruines du château de Minard et les chemins creux (boreens) bordés de fuchsias, puis une vraie journée de récupération dans le port le plus animé de la péninsule : fruits de mer, crème glacée Murphy's et musique tous les soirs.",
-      "logistique": "Le 9 mai est une étape longue avec plusieurs montées : pause possible à Lispole à mi-chemin. Le 10, prévoir la lessive tôt (laverie en ville) et réserver le tour de bateau la veille selon la météo.",
+      "resume": "Arrivée dans la capitale de la musique traditionnelle en région. Le 10 mai est notre journée OFF au milieu du trip : lavage le matin, tour de bateau optionnel autour des falaises/îles Blasket et grosses soirées dans les pubs.",
+      "ambiance": "Marche vers Dingle par les ruines du château de Minard et les chemins creux (boreens) bordés de fuchsias, puis vraie pause au milieu du voyage dans le port le plus vivant de la péninsule : fruits de mer, lavage sans presse et sessions trad tous les soirs.",
+      "logistique": "Le 9 mai est une étape soutenue (pause possible à Lispole). Le 10 mai, faire le lavage tôt le matin (laverie en ville) et réserver le tour de bateau autour des falaises et des îles Blasket la veille selon la météo.",
       "etapes": [
         { "jour": "9 mai", "trajet": "Annascaul → Dingle", "km": 22 },
-        { "jour": "10 mai", "trajet": "Journée OFF à Dingle", "km": null }
+        { "jour": "10 mai", "trajet": "Journée OFF à Dingle (lavage, bateau optionnel & pubs)", "km": null }
       ],
       "trace": [[52.1489, -9.9578], [52.1409, -10.2640]],
       "pubs": [
@@ -96,9 +96,9 @@
       "categorie": "rando",
       "distanceKm": 46,
       "coords": [52.1897, -10.3547],
-      "resume": "Le tronçon le plus spectaculaire directement sur le bord des falaises de l'Atlantique face aux îles Blasket.",
-      "ambiance": "L'étape carte postale : plage de Ventry, huttes de pierre sèche (clocháns) de Fahan, contournement de Slea Head face aux îles Blasket, puis falaises de Clogher Head, plage de Coumeenoole et vue sur les Trois Sœurs jusqu'à Smerwick Harbour.",
-      "logistique": "Ravitaillement à Ventry le 11 au matin. Passages très exposés au vent à Slea Head et Clogher Head : coupe-vent indispensable. Le 12, vérifier l'heure des marées pour la traversée des plages autour de Smerwick (variante sur route si marée haute).",
+      "resume": "Le tronçon le plus spectaculaire, directement sur le bord des falaises de l'Atlantique face aux îles Blasket.",
+      "ambiance": "Le cœur sauvage du Dingle Way : plage de Ventry, huttes de pierre sèche (clocháns) de Fahan, contournement de Slea Head face aux îles Blasket, puis falaises de Clogher Head, plage de Coumeenoole et vue sur les Trois Sœurs jusqu'à Smerwick Harbour.",
+      "logistique": "Réserver Dunquin et Feohanagh en priorité (très peu de B&B). Ravitaillement à Ventry le 11 au matin. Passages très exposés au vent à Slea Head et Clogher Head : coupe-vent indispensable. Le 12, vérifier la marée pour la plage autour de Smerwick.",
       "etapes": [
         { "jour": "11 mai", "trajet": "Dingle → Dunquin (Slea Head)", "km": 24 },
         { "jour": "12 mai", "trajet": "Dunquin → Feohanagh", "km": 22 }
@@ -113,17 +113,17 @@
     {
       "id": "cloghane-castlegregory-tralee",
       "dates": "13–15 mai",
-      "titre": "Cloghane → Castlegregory → Tralee",
+      "titre": "Cloghane → Castlegregory → Tralee (Fin de la boucle)",
       "categorie": "rando",
       "distanceKm": 76,
       "coords": [52.2713, -9.6999],
-      "resume": "Grosse montée du col de Brandon Mountain (vue 360° sur la mer), longues plages de sable (Fermoyle) et fin de la boucle à Tralee.",
-      "ambiance": "Montée au col de Más an Tiompáin (~630 m) sur le flanc du mont Brandon avec panorama sur les lacs glaciaires et l'Atlantique, puis les 11 km de sable de Fermoyle jusqu'aux Maharees, et retour triomphal à Tralee après ~179 km.",
-      "logistique": "Le 13 : bâtons de marche et couches chaudes obligatoires, vérifier la visibilité au col (variante par la route côtière en cas de tempête). Le 14 : possibilité de raccourcir à ~16 km en sautant la section routière finale. Le 15 : dernière journée via Camp et Blennerville.",
+      "resume": "La grosse montée du col de Brandon Mountain avec vue 360° sur la mer, les longues plages de sable (Fermoyle) et la fin de la boucle à Tralee.",
+      "ambiance": "Ascension du col de Brandon Mountain (Más an Tiompáin, ~630 m) avec vue panoramique à 360° sur les lacs glaciaires et l'océan, suivie des 11 km de sable de Fermoyle jusqu'aux Maharees et du retour triomphal à Tralee après ~175–180 km.",
+      "logistique": "Le 13 : bâtons de marche et couches chaudes obligatoires au col (variante route côtière en cas de mauvais temps). Bloquer Cloghane tôt (2–3 B&B seulement). Le 14 : option de raccourcir la fin sur route (~16 km). Le 15 : dernière étape via Camp jusqu'à Tralee.",
       "etapes": [
-        { "jour": "13 mai", "trajet": "Feohanagh → Cloghane (col de Brandon)", "km": 21 },
+        { "jour": "13 mai", "trajet": "Feohanagh → Cloghane (col de Brandon Mountain)", "km": 21 },
         { "jour": "14 mai", "trajet": "Cloghane → Castlegregory (variante ~16 km)", "km": 29 },
-        { "jour": "15 mai", "trajet": "Castlegregory → Tralee (via Camp)", "km": 26 }
+        { "jour": "15 mai", "trajet": "Castlegregory → Tralee (via Camp — fin de la boucle)", "km": 26 }
       ],
       "trace": [[52.1897, -10.3547], [52.2414, -10.1744], [52.2564, -10.0203], [52.2225, -9.9036], [52.2713, -9.6999]],
       "pubs": [
@@ -135,13 +135,13 @@
     {
       "id": "retour-dublin-malahide",
       "dates": "16 mai",
-      "titre": "Retour vers Dublin & Malahide (1 nuit)",
+      "titre": "Retour à Dublin — 1 nuit près de l'aéroport (Malahide)",
       "categorie": "route",
       "distanceKm": null,
       "coords": [53.4509, -6.1544],
-      "resume": "Train direct le matin de Tralee à Dublin (~3h45) et dernière nuit à ~10 minutes de l'aéroport (ex. Malahide sur le bord de l'eau) pour partir sans stress.",
-      "ambiance": "Journée tranquille de récupération dans le train, puis dernière soirée d'équipe dans le joli village côtier de Malahide : promenade sur la marina, château de Malahide et souper de célébration.",
-      "logistique": "Acheter les billets Irish Rail Tralee → Dublin Heuston en ligne à l'avance. Rejoindre Malahide en DART ou en taxi. Préparer les bagages le soir même pour le départ matinal vers l'aéroport.",
+      "resume": "Train direct le matin de Tralee jusqu'à Dublin (~3h45) et dernière nuit à 10 minutes de l'aéroport (ex. Malahide sur le bord de l'eau) pour ne pas stresser le lendemain.",
+      "ambiance": "Retour tranquille en train à travers l'Irlande, puis dernière soirée d'équipe au bord de l'eau à Malahide : marina, château et souper de célébration sans se soucier du réveil matinal.",
+      "logistique": "Réserver les billets Irish Rail Tralee → Dublin Heuston en ligne à l'avance. Rejoindre Malahide en DART ou taxi (~10 min de l'aéroport de Dublin le lendemain matin).",
       "pubs": [
         { "nom": "Gibney's of Malahide", "note": "Grand pub de village avec terrasse, parfait pour le souper d'adieu.", "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Gibney%27s+of+Malahide" },
         { "nom": "Duffy's Pub", "note": "Pub chaleureux au centre de Malahide.", "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Duffy%27s+Pub+Malahide" }
@@ -150,13 +150,13 @@
     {
       "id": "vol-retour",
       "dates": "17 mai",
-      "titre": "Vol de retour",
+      "titre": "Vol de retour (Dublin → Montréal)",
       "categorie": "vol",
       "distanceKm": null,
       "coords": [53.4264, -6.2499],
-      "resume": "Vol direct Air Canada AC 917 à 09h20, atterrissage à Montréal à 11h25.",
-      "ambiance": "Dernier lever de soleil irlandais et retour au Québec avec la tête pleine de falaises, de pintes et de musique trad.",
-      "logistique": "Arriver au Terminal 1 de Dublin vers 06h30 (environ 10 min depuis Malahide). Mettre les souvenirs liquides (whiskey, gin) dans le bagage enregistré ou les acheter en boutique hors taxes après la sécurité.",
+      "resume": "Vol de retour direct Air Canada AC 917 à 9h20 le matin, atterrissage à Montréal à 11h25.",
+      "ambiance": "Dernier matin en Irlande et vol direct vers Montréal avec la tête pleine de falaises, de pintes et de musique trad.",
+      "logistique": "Départ sans stress depuis Malahide (~10 min du Terminal 1) pour arriver vers 06h30. Mettre les souvenirs liquides (whiskey, gin) en soute ou les acheter en boutique hors taxes après la sécurité.",
       "pubs": []
     }
   ]
