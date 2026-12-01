@@ -202,11 +202,19 @@
           <h2 class="font-display text-2xl sm:text-3xl font-bold text-forest-950 mt-1">Plan de Match & Étapes du Dingle Way</h2>
         </div>
 
-        <!-- Filtres -->
-        <div class="flex flex-wrap gap-2" id="stageFilters">
-          <button onclick="filterStages('all')" data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-forest-900 text-gold-400 transition-all">Tout (15 j.)</button>
-          <button onclick="filterStages('city')" data-filter="city" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-forest-900 border border-parchment-200 hover:border-gold-500 transition-all">Dublin & Transit</button>
-          <button onclick="filterStages('hike')" data-filter="hike" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-forest-900 border border-parchment-200 hover:border-gold-500 transition-all">Randonnée (9 étapes)</button>
+        <!-- Filtres & Rythme -->
+        <div class="flex flex-col sm:items-end gap-2.5">
+          <div class="flex flex-wrap items-center gap-2" id="stageFilters">
+            <button onclick="filterStages('all')" data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-forest-900 text-gold-400 transition-all">Tout (15 j.)</button>
+            <button onclick="filterStages('city')" data-filter="city" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-forest-900 border border-parchment-200 hover:border-gold-500 transition-all">Dublin & Transit</button>
+            <button onclick="filterStages('hike')" data-filter="hike" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-forest-900 border border-parchment-200 hover:border-gold-500 transition-all">Randonnée (9 étapes)</button>
+            <button id="closeAllDrawersBtn" onclick="closeAllDrawers()" class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold bg-forest-900/10 hover:bg-forest-900/20 text-forest-900 border border-forest-900/20 transition-all">Tout fermer ✕</button>
+          </div>
+
+          <div class="inline-flex rounded-lg bg-white border border-parchment-200 p-0.5 self-start sm:self-end" id="paceModeSelector">
+            <button onclick="setPaceMode('full')" data-pace="full" class="pace-btn px-3 py-1 rounded-md text-[11px] font-semibold bg-forest-900 text-gold-400 transition-all">Vue complète</button>
+            <button onclick="setPaceMode('alerts')" data-pace="alerts" class="pace-btn px-3 py-1 rounded-md text-[11px] font-semibold text-forest-900 hover:text-gold-600 transition-all">Alertes & variantes (20+ km)</button>
+          </div>
         </div>
       </div>
 
@@ -559,7 +567,7 @@
       />
       <p class="font-display text-gold-400 tracking-wider uppercase">The Dingle Way • Ireland 2027</p>
       <p>Tableau de bord du groupe — Aucune donnée personnelle publique affichée.</p>
-      <span class="inline-block px-2.5 py-0.5 rounded-full bg-forest-900 border border-gold-500/30 text-gold-400/80 text-[10px] font-semibold tracking-wider">v1.3</span>
+      <span class="inline-block px-2.5 py-0.5 rounded-full bg-forest-900 border border-gold-500/30 text-gold-400/80 text-[10px] font-semibold tracking-wider">v1.4</span>
     </div>
   </footer>
 
@@ -794,28 +802,55 @@
       }
     ];
 
+    let currentStageFilter = 'all';
+    let currentPaceMode = 'full';
+
+    function closeAllDrawers() {
+      document.querySelectorAll('[id^="stage-drawer-"]').forEach(d => d.classList.add('hidden'));
+      document.querySelectorAll('[id^="stage-chevron-"]').forEach(c => c.classList.remove('rotate-180'));
+      const closeBtn = document.getElementById('closeAllDrawersBtn');
+      if (closeBtn) closeBtn.classList.add('hidden');
+    }
+
     function toggleStageDrawer(idx) {
       const drawer = document.getElementById(`stage-drawer-${idx}`);
       const icon = document.getElementById(`stage-chevron-${idx}`);
       if (!drawer) return;
-      drawer.classList.toggle('hidden');
-      if (icon) icon.classList.toggle('rotate-180');
+      const isCurrentlyOpen = !drawer.classList.contains('hidden');
+      closeAllDrawers();
+      if (!isCurrentlyOpen) {
+        drawer.classList.remove('hidden');
+        if (icon) icon.classList.add('rotate-180');
+        const closeBtn = document.getElementById('closeAllDrawersBtn');
+        if (closeBtn) closeBtn.classList.remove('hidden');
+      }
     }
 
-    function renderStages(filter = 'all') {
+    function renderStages(filter = currentStageFilter) {
       const container = document.getElementById('itineraryList');
       const filtered = stages
         .map((s, originalIdx) => ({ ...s, originalIdx }))
         .filter(s => filter === 'all' ? true : s.type === filter);
 
-      container.innerHTML = filtered.map(s => `
-        <div class="bg-white rounded-xl border border-parchment-200 hover:border-gold-500/60 transition-colors overflow-hidden">
+      closeAllDrawers();
+
+      container.innerHTML = filtered.map(s => {
+        const km = parseInt(s.dist, 10);
+        const isLongDay = s.type === 'hike' && !isNaN(km) && km >= 20;
+        const highlightLong = currentPaceMode === 'alerts' && isLongDay;
+        const cardClasses = highlightLong
+          ? 'bg-parchment-50 rounded-xl border-2 border-gold-500 shadow-sm transition-colors overflow-hidden'
+          : `bg-white rounded-xl border border-parchment-200 hover:border-gold-500/60 transition-colors overflow-hidden ${currentPaceMode === 'alerts' ? 'opacity-80' : ''}`;
+
+        return `
+        <div class="${cardClasses}">
           <div onclick="toggleStageDrawer(${s.originalIdx})" class="cursor-pointer p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="space-y-1.5">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded ${s.type === 'hike' ? 'bg-forest-900 text-gold-400' : 'bg-parchment-200 text-forest-900'}">${s.day}</span>
                 <span class="text-xs font-semibold text-slate-500">${s.date}</span>
                 <h3 class="font-bold text-forest-950 text-base">${s.title}</h3>
+                ${highlightLong ? `<span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-gold-500/25 text-forest-950 border border-gold-500/60">⚠️ Journée longue / Variante possible</span>` : ''}
               </div>
               <p class="text-sm text-slate-600 leading-relaxed">${s.desc}</p>
               <button type="button" class="inline-flex items-center gap-1.5 text-xs font-semibold text-gold-600 hover:text-forest-900 pt-1 transition-colors">
@@ -865,10 +900,12 @@
             ` : ''}
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     function filterStages(type) {
+      currentStageFilter = type;
       document.querySelectorAll('.filter-btn').forEach(btn => {
         const active = btn.dataset.filter === type;
         btn.className = active
@@ -876,6 +913,17 @@
           : 'filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-forest-900 border border-parchment-200 hover:border-gold-500 transition-all';
       });
       renderStages(type);
+    }
+
+    function setPaceMode(mode) {
+      currentPaceMode = mode;
+      document.querySelectorAll('.pace-btn').forEach(btn => {
+        const active = btn.dataset.pace === mode;
+        btn.className = active
+          ? 'pace-btn px-3 py-1 rounded-md text-[11px] font-semibold bg-forest-900 text-gold-400 transition-all'
+          : 'pace-btn px-3 py-1 rounded-md text-[11px] font-semibold text-forest-900 hover:text-gold-600 transition-all';
+      });
+      renderStages(currentStageFilter);
     }
     renderStages();
 
