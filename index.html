@@ -53,8 +53,8 @@
   <!-- CONFIGURATION DE L'ÉCUSSON OFFICIEL -->
   <script>
     const DRIVE_FILE_ID = "1NtmKWZzd8eNvef1UD6gXIJaXyKwjqlsX";
-    const OFFICIAL_LOGO_URL = `https://lh3.googleusercontent.com/d/${DRIVE_FILE_ID}=s800`;
-    const SECONDARY_LOGO_URL = `https://drive.google.com/uc?export=view&id=${DRIVE_FILE_ID}`;
+    const OFFICIAL_LOGO_URL = "./logo%20compostelle%202027%20irelande.jpg";
+    const SECONDARY_LOGO_URL = `https://lh3.googleusercontent.com/d/${DRIVE_FILE_ID}=s800`;
   </script>
 
   <!-- BARRE DE NAVIGATION -->
@@ -87,6 +87,23 @@
       </button>
     </div>
   </header>
+
+  <!-- BARRE DE STATISTIQUES RAPIDES & PARTAGE -->
+  <div class="bg-forest-900 border-b border-gold-500/20 text-parchment-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3 font-semibold tracking-wide text-gold-400">
+        <span>14 Nuits</span>
+        <span class="text-gold-500/50">•</span>
+        <span>9 Étapes</span>
+        <span class="text-gold-500/50">•</span>
+        <span>179 km</span>
+      </div>
+      <button onclick="copySiteLink()" id="copyLinkBtn" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-forest-800 hover:bg-forest-700 border border-gold-500/30 text-parchment-100 hover:text-gold-400 font-medium transition-colors">
+        <svg class="w-3.5 h-3.5 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+        <span id="copyLinkLabel">Copier le lien du site</span>
+      </button>
+    </div>
+  </div>
 
   <!-- SECTION HÉROS -->
   <section id="top" class="relative overflow-hidden bg-gradient-to-b from-forest-950 via-forest-900 to-forest-800 text-parchment-50 py-14 sm:py-20 border-b-4 border-gold-500">
@@ -319,7 +336,7 @@
     </div>
 
     <!-- Module PackFlow v2 — À VENIR UNIQUEMENT (5 colonnes) -->
-    <div id="packflow" class="lg:col-span-5 bg-forest-900 text-parchment-50 rounded-2xl border-2 border-dashed border-gold-500/50 p-6 sm:p-8 flex flex-col items-center text-center justify-center min-h-[380px]">
+    <div id="packflow" class="lg:col-span-5 bg-forest-900 text-parchment-50 rounded-2xl border border-solid border-gold-500/40 p-6 sm:p-8 flex flex-col items-center text-center justify-center min-h-[380px]">
       <!-- Logo / Emblème PackFlow v2 -->
       <div class="w-20 h-20 rounded-2xl bg-forest-950 border-2 border-gold-500 flex flex-col items-center justify-center shadow-lg mb-5 relative">
         <svg class="w-9 h-9 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -354,6 +371,7 @@
       />
       <p class="font-display text-gold-400 tracking-wider uppercase">The Dingle Way • Ireland 2027</p>
       <p>Tableau de bord du groupe — Aucune donnée personnelle publique affichée.</p>
+      <span class="inline-block px-2.5 py-0.5 rounded-full bg-forest-900 border border-gold-500/30 text-gold-400/80 text-[10px] font-semibold tracking-wider">v1.1</span>
     </div>
   </footer>
 
@@ -418,15 +436,15 @@
       { day: "Jour 1", date: "Lun. 3 mai", type: "city", title: "Arrivée à Dublin & Acclimatation", dist: "Balade urbaine", elev: "-", desc: "Atterrissage à 07h45. Dépôt des bagages, Trinity College, Château de Dublin et première pinte à Temple Bar / Stoneybatter." },
       { day: "Jour 2", date: "Mar. 4 mai", type: "city", title: "Exploration de Dublin & Préparatifs", dist: "Balade urbaine", elev: "-", desc: "Guinness Storehouse ou distillerie Jameson, Kilmainham Gaol et soirée musique traditionnelle irlandaise." },
       { day: "Jour 3", date: "Mer. 5 mai", type: "city", title: "Train vers Tralee (Comté de Kerry)", dist: "Transit train", elev: "-", desc: "Trajet panoramique en train Irish Rail de Dublin Heuston jusqu'à Tralee. Installation et briefing avant le départ." },
-      { day: "Étape 1", date: "Jeu. 6 mai", type: "hike", title: "Tralee → Camp", dist: "18 km", elev: "+260 m", desc: "Sortie de Tralee par le canal de Blennerville (moulin à vent) et montée douce sur les flancs des monts Slieve Mish." },
-      { day: "Étape 2", date: "Ven. 7 mai", type: "hike", title: "Camp → Annascaul", dist: "17 km", elev: "+320 m", desc: "Traversée de la péninsule vers la côte sud avec vue sur la baie de Dingle. Arrêt mythique au South Pole Inn." },
-      { day: "Étape 3", date: "Sam. 8 mai", type: "hike", title: "Annascaul → Dingle", dist: "22 km", elev: "+410 m", desc: "Passage par les ruines du château de Minard, les falaises côtières et arrivée dans le port animé de Dingle." },
-      { day: "Étape 4", date: "Dim. 9 mai", type: "hike", title: "Dingle → Dunquin (Slea Head)", dist: "24 km", elev: "+450 m", desc: "L'étape reine : plage de Ventry, ruines préhistoriques de Fahan, Slea Head et vue spectaculaire sur les îles Blasket." },
-      { day: "Étape 5", date: "Lun. 10 mai", type: "hike", title: "Dunquin → Feohanagh (Ballydavid)", dist: "22 km", elev: "+310 m", desc: "Sentier côtier sauvage longeant Clogher Head, la plage de Coumeenoole et les Trois Sœurs." },
-      { day: "Étape 6", date: "Mar. 11 mai", type: "hike", title: "Feohanagh → Cloghane", dist: "21 km", elev: "+630 m", desc: "Passage spectaculaire au pied du mont Brandon (point culminant de la randonnée) avant de redescendre vers Cloghane." },
-      { day: "Étape 7", date: "Mer. 12 mai", type: "hike", title: "Cloghane → Castlegregory", dist: "29 km (ou 16 km)", elev: "+120 m", desc: "Grande marche sur la plage de Fermoyle (la plus longue d'Irlande). Option de raccourcir en bus/taxi local." },
-      { day: "Étape 8", date: "Jeu. 13 mai", type: "hike", title: "Castlegregory → Camp", dist: "15 km", elev: "+190 m", desc: "Boucle retour tranquille le long des dunes de sable et des petites routes champêtres vers Camp." },
-      { day: "Étape 9", date: "Ven. 14 mai", type: "hike", title: "Camp → Tralee (Boucle complétée!)", dist: "16 km", elev: "+210 m", desc: "Dernière étape sur les hauteurs de la baie de Tralee et célébration de fin de parcours au pub." },
+      { day: "Jour 4 — Étape 1", date: "Jeu. 6 mai", type: "hike", title: "Tralee → Camp", dist: "18 km", elev: "+260 m", desc: "Sortie de Tralee par le canal de Blennerville (moulin à vent) et montée douce sur les flancs des monts Slieve Mish." },
+      { day: "Jour 5 — Étape 2", date: "Ven. 7 mai", type: "hike", title: "Camp → Annascaul", dist: "17 km", elev: "+320 m", desc: "Traversée de la péninsule vers la côte sud avec vue sur la baie de Dingle. Arrêt mythique au South Pole Inn." },
+      { day: "Jour 6 — Étape 3", date: "Sam. 8 mai", type: "hike", title: "Annascaul → Dingle", dist: "22 km", elev: "+410 m", desc: "Passage par les ruines du château de Minard, les falaises côtières et arrivée dans le port animé de Dingle." },
+      { day: "Jour 7 — Étape 4", date: "Dim. 9 mai", type: "hike", title: "Dingle → Dunquin (Slea Head)", dist: "24 km", elev: "+450 m", desc: "L'étape reine : plage de Ventry, ruines préhistoriques de Fahan, Slea Head et vue spectaculaire sur les îles Blasket." },
+      { day: "Jour 8 — Étape 5", date: "Lun. 10 mai", type: "hike", title: "Dunquin → Feohanagh (Ballydavid)", dist: "22 km", elev: "+310 m", desc: "Sentier côtier sauvage longeant Clogher Head, la plage de Coumeenoole et les Trois Sœurs." },
+      { day: "Jour 9 — Étape 6", date: "Mar. 11 mai", type: "hike", title: "Feohanagh → Cloghane", dist: "21 km", elev: "+630 m", desc: "Passage spectaculaire au pied du mont Brandon (point culminant de la randonnée) avant de redescendre vers Cloghane." },
+      { day: "Jour 10 — Étape 7", date: "Mer. 12 mai", type: "hike", title: "Cloghane → Castlegregory", dist: "29 km (ou 16 km)", elev: "+120 m", desc: "Grande marche sur la plage de Fermoyle (la plus longue d'Irlande). Option de raccourcir en bus/taxi local." },
+      { day: "Jour 11 — Étape 8", date: "Jeu. 13 mai", type: "hike", title: "Castlegregory → Camp", dist: "15 km", elev: "+190 m", desc: "Boucle retour tranquille le long des dunes de sable et des petites routes champêtres vers Camp." },
+      { day: "Jour 12 — Étape 9", date: "Ven. 14 mai", type: "hike", title: "Camp → Tralee (Boucle complétée!)", dist: "16 km", elev: "+210 m", desc: "Dernière étape sur les hauteurs de la baie de Tralee et célébration de fin de parcours au pub." },
       { day: "Jour 13", date: "Sam. 15 mai", type: "city", title: "Journée Tampon / Détente à Kerry ou Killarney", dist: "Repos", elev: "-", desc: "Journée libre pour récupérer, visiter le parc national de Killarney ou s'adapter en cas de météo capricieuse." },
       { day: "Jour 14", date: "Dim. 16 mai", type: "city", title: "Retour en Train vers Dublin", dist: "Transit train", elev: "-", desc: "Remontée vers Dublin en après-midi, dernier souper d'équipe et nuit près de l'aéroport ou au centre-ville." },
       { day: "Jour 15", date: "Lun. 17 mai", type: "city", title: "Vol Retour Dublin → Montréal", dist: "Vol AC 917", elev: "-", desc: "Décollage à 09h20 de Dublin (T1) et arrivée à Montréal-Trudeau à 11h25." }
@@ -487,6 +505,29 @@
       const fb = document.getElementById('vaultFeedback');
       fb.textContent = "Les codes privés du groupe seront activés prochainement par l'organisateur.";
       fb.classList.remove('hidden');
+    }
+
+    // 6. COPIER LE LIEN DU SITE
+    function copySiteLink() {
+      const url = window.location.href;
+      const label = document.getElementById('copyLinkLabel');
+      const showCopied = () => {
+        label.textContent = 'Lien copié !';
+        setTimeout(() => {
+          label.textContent = 'Copier le lien du site';
+        }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(showCopied).catch(() => {});
+      } else {
+        const tmp = document.createElement('input');
+        tmp.value = url;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        document.body.removeChild(tmp);
+        showCopied();
+      }
     }
   </script>
 </body>
